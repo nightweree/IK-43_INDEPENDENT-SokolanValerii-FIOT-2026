@@ -3,39 +3,862 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Самостійні роботи — Соколан Валерій, ІК-43</title>
+  <meta name="author" content="Соколан Валерій, ІК-43">
+  <title>Самостійна робота №1 — Соколан Валерій, ІК-43</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1d2433; background: #f4f6fa; line-height: 1.5; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    header.top { background: #fff; border: 1px solid #cfd7e3; padding: 16px 24px; text-align: center; }
+    header.top h1 { margin: 0 0 6px; font-size: 24px; }
+    header.top p { margin: 4px 0; }
+    nav.toc { background: #fff; border: 1px solid #cfd7e3; padding: 8px 24px; margin-top: 16px; }
+    nav.toc ul { list-style: none; padding: 0; columns: 2; }
+    nav.toc li.l1 { padding-left: 18px; }
+    nav.toc li.l2 { padding-left: 36px; font-size: 14px; }
+    main section { background: #fff; border: 1px solid #cfd7e3; padding: 4px 24px 8px; margin-top: 16px; }
+    main h2 { color: #1f4fb5; border-bottom: 2px solid #1f4fb5; padding-bottom: 4px; }
+    pre.code { background: #1e2330; color: #e6e9ef; padding: 12px; overflow: auto; font-size: 13px; border-radius: 6px; }
+    .result { border: 1px dashed #9aa7bb; padding: 12px; overflow: auto; }
+    .result::after { content: ""; display: block; clear: both; }
+    .lbl { font-weight: bold; margin-bottom: 4px; }
+    .up { text-align: right; font-size: 14px; }
+    p code, li code, td code { background: #eef1f6; padding: 1px 4px; border-radius: 3px; }
+    table.ref { border-collapse: collapse; width: 100%; }
+    table.ref th, table.ref td { border: 1px solid #b8c2d1; padding: 6px 10px; text-align: left; }
+    table.ref th { background: #e6eefc; }
+    footer { text-align: center; color: #5b6578; font-size: 14px; padding: 16px; }
+    @media (max-width: 700px) { nav.toc ul { columns: 1; } }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Самостійні роботи з дисципліни «WEB-орієнтовані технології. Frontend розробка»</h1>
-    <p>ФІОТ ІСТ. Виконавець: студент групи ІК-43 Соколан Валерій</p>
-    <nav>
-      <a href="#sr1">Самостійна робота №1</a>
-    </nav>
-    <hr>
+<div class="wrap" id="top">
+  <header class="top">
+    <h1>Самостійна робота №1</h1>
+    <p><b>Тема:</b> Структура HTML-документа. Вибір предметної галузі. Робота з посиланнями, таблицями, зображеннями, списками, формами в HTML-документі</p>
+    <p><b>Мета:</b> придбати практичні навички роботи з HTML-документом, таблицями, зображеннями, посиланнями, списками, формами.</p>
+    <p>ФІОТ ІСТ · Виконавець: студент групи <b>ІК-43</b> <b>Соколан Валерій</b></p>
   </header>
 
+  <nav class="toc">
+    <h2>Зміст</h2>
+    <ul>
+<li class="l0"><a href="#p1">1. Репозиторій та жива сторінка</a></li>
+<li class="l0"><a href="#p2">2. Теорія та приклади HTML</a></li>
+<li class="l1"><a href="#p2-1">2.1. Що таке HTML?</a></li>
+<li class="l1"><a href="#p2-2">2.2. HTML Редактори коду та IDE</a></li>
+<li class="l1"><a href="#p2-3">2.3. HTML Основні приклади</a></li>
+<li class="l1"><a href="#p2-4">2.4. HTML Елементи</a></li>
+<li class="l1"><a href="#p2-5">2.5. HTML Атрибути</a></li>
+<li class="l1"><a href="#p2-6">2.6. HTML Параграфи</a></li>
+<li class="l1"><a href="#p2-7">2.7. HTML Посилання</a></li>
+<li class="l2"><a href="#p2-7-1">2.7.1. HTML Посилання — Різні кольори</a></li>
+<li class="l2"><a href="#p2-7-2">2.7.2. HTML Посилання — Створення закладок</a></li>
+<li class="l1"><a href="#p2-8">2.8. HTML Зображення</a></li>
+<li class="l2"><a href="#p2-8-1">2.8.1. HTML Карти зображень</a></li>
+<li class="l2"><a href="#p2-8-2">2.8.2. HTML Фонові зображення</a></li>
+<li class="l2"><a href="#p2-8-3">2.8.3. HTML елемент &lt;picture&gt;</a></li>
+<li class="l2"><a href="#p2-8-4">2.8.4. HTML Favicon / Фавікон</a></li>
+<li class="l1"><a href="#p2-9">2.9. HTML Таблиці</a></li>
+<li class="l2"><a href="#p2-9-1">2.9.1. HTML Межі таблиці</a></li>
+<li class="l2"><a href="#p2-9-2">2.9.2. HTML Розмір таблиці</a></li>
+<li class="l2"><a href="#p2-9-3">2.9.3. HTML Заголовки таблиць</a></li>
+<li class="l2"><a href="#p2-9-4">2.9.4. HTML Таблиці. Padding &amp; Spacing</a></li>
+<li class="l2"><a href="#p2-9-5">2.9.5. HTML Таблиці. Colspan &amp; Rowspan</a></li>
+<li class="l2"><a href="#p2-9-6">2.9.6. HTML Стилізація таблиць</a></li>
+<li class="l2"><a href="#p2-9-7">2.9.7. HTML Група стовпців таблиці</a></li>
+<li class="l1"><a href="#p2-10">2.10. HTML Списки</a></li>
+<li class="l2"><a href="#p2-10-1">2.10.1. HTML Невпорядковані списки</a></li>
+<li class="l2"><a href="#p2-10-2">2.10.2. HTML Впорядковані списки</a></li>
+<li class="l2"><a href="#p2-10-3">2.10.3. HTML Інші списки</a></li>
+<li class="l0"><a href="#p3">3. Форми</a></li>
+<li class="l1"><a href="#p3-1">3.1. HTML Форми</a></li>
+<li class="l2"><a href="#p3-1-1">3.1.1. HTML Атрибути форми</a></li>
+<li class="l2"><a href="#p3-1-2">3.1.2. HTML Елементи форми</a></li>
+<li class="l2"><a href="#p3-1-3">3.1.3. HTML Типи вводу</a></li>
+<li class="l2"><a href="#p3-1-4">3.1.4. HTML Атрибути вводу</a></li>
+<li class="l2"><a href="#p3-1-5">3.1.5. HTML Атрибути Input форми</a></li>
+<li class="l0"><a href="#p4">4. Приклади підрозділу «HTML Основи»</a></li>
+<li class="l0"><a href="#p5">5. HTML5</a></li>
+<li class="l0"><a href="#p6">6. HTML Довідник тегів</a></li>
+<li class="l0"><a href="#p7">7. Висновки</a></li>
+    </ul>
+  </nav>
+
   <main>
-    <article id="sr1">
-      <h1>Самостійна робота №1</h1>
-      <!-- Кожен пункт протоколу самостійної роботи №1 обгорнуто тегом h2 -->
-      <h2>1. Тема</h2>
-      <p>Заповнити згідно з протоколом самостійної роботи №1.</p>
-
-      <h2>2. Мета</h2>
-      <p>Заповнити згідно з протоколом самостійної роботи №1.</p>
-
-      <h2>3. Хід виконання</h2>
-      <p>Заповнити згідно з протоколом самостійної роботи №1.</p>
-
-      <h2>4. Висновки</h2>
-      <p>Заповнити згідно з протоколом самостійної роботи №1.</p>
-    </article>
+<section id="p1">
+<h2>1. Репозиторій та жива сторінка</h2>
+<p>Створено репозиторій <b>IK-43_INDEPENDENT-SokolanValerii-FIOT-2026</b>, увімкнено GitHub Pages, проєкт склоновано на ПК, результати запушено на GitHub.</p><ul><li>Репозиторій: <a href='https://github.com/nightweree/IK-43_INDEPENDENT-SokolanValerii-FIOT-2026' target='_blank'>github.com/nightweree/IK-43_INDEPENDENT-SokolanValerii-FIOT-2026</a></li><li>Жива сторінка: <a href='https://nightweree.github.io/IK-43_INDEPENDENT-SokolanValerii-FIOT-2026/' target='_blank'>nightweree.github.io/IK-43_INDEPENDENT-SokolanValerii-FIOT-2026</a></li></ul>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2">
+<h2>2. Теорія та приклади HTML</h2>
+<p>Нижче — короткі конспекти розділів підручника w3schoolsua та відпрацьовані приклади (зверху — код, знизу — результат).</p>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-1">
+<h2>2.1. Що таке HTML?</h2>
+<p>HTML (HyperText Markup Language) — стандартна мова розмітки веб-сторінок. Вона описує структуру сторінки за допомогою елементів, які браузер не показує, а використовує для відображення вмісту.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Назва сторінки&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Мій перший заголовок&lt;/h1&gt;
+  &lt;p&gt;Мій перший абзац.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<h1>Мій перший заголовок</h1><p>Мій перший абзац.</p>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-2">
+<h2>2.2. HTML Редактори коду та IDE</h2>
+<p>HTML-код можна писати в будь-якому текстовому редакторі (Блокнот, TextEdit), але зручніше — у редакторах коду з підсвіткою та автодоповненням: <b>Visual Studio Code</b>, WebStorm, Sublime Text. Для VS Code корисне розширення <b>Live Server</b>, яке оновлює сторінку при збереженні.</p><ol><li>Відкрити VS Code → File → Open Folder.</li><li>Створити файл <code>index.html</code>.</li><li>Набрати <code>!</code> і натиснути Tab — з'явиться шаблон документа.</li><li>ПКМ → Open with Live Server.</li></ol>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-3">
+<h2>2.3. HTML Основні приклади</h2>
+<p>Документ починається з <code>&lt;!DOCTYPE html&gt;</code>. Заголовки — <code>&lt;h1&gt;</code>…<code>&lt;h6&gt;</code>, абзаци — <code>&lt;p&gt;</code>, посилання — <code>&lt;a&gt;</code>, зображення — <code>&lt;img&gt;</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;h1&gt;Заголовок 1&lt;/h1&gt;
+&lt;h2&gt;Заголовок 2&lt;/h2&gt;
+&lt;h3&gt;Заголовок 3&lt;/h3&gt;
+&lt;p&gt;Це абзац.&lt;/p&gt;
+&lt;a href=&quot;https://w3schoolsua.github.io&quot;&gt;Це посилання&lt;/a&gt;&lt;br&gt;
+&lt;img src=&quot;logo.svg&quot; alt=&quot;Логотип&quot; width=&quot;60&quot; height=&quot;60&quot;&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<h1>Заголовок 1</h1>
+<h2>Заголовок 2</h2>
+<h3>Заголовок 3</h3>
+<p>Це абзац.</p>
+<a href="https://w3schoolsua.github.io">Це посилання</a><br>
+<img src="logo.svg" alt="Логотип" width="60" height="60">
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-4">
+<h2>2.4. HTML Елементи</h2>
+<p>Елемент — це все від початкового до кінцевого тегу: <code>&lt;p&gt;Текст&lt;/p&gt;</code>. Елементи можуть бути вкладеними. Порожні елементи не мають вмісту і кінцевого тегу (<code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>). HTML не чутливий до регістру, але рекомендовано писати теги малими літерами.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;p&gt;Це &lt;b&gt;жирний&lt;/b&gt;, а це &lt;i&gt;курсив&lt;/i&gt; — вкладені елементи.&lt;/p&gt;
+&lt;p&gt;Рядок 1&lt;br&gt;Рядок 2 (порожній елемент br)&lt;/p&gt;
+&lt;hr&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<p>Це <b>жирний</b>, а це <i>курсив</i> — вкладені елементи.</p>
+<p>Рядок 1<br>Рядок 2 (порожній елемент br)</p>
+<hr>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-5">
+<h2>2.5. HTML Атрибути</h2>
+<p>Атрибути надають додаткову інформацію про елемент і записуються в початковому тегу у вигляді <code>name="value"</code>. Основні: <code>href</code>, <code>src</code>, <code>width</code>/<code>height</code>, <code>alt</code>, <code>style</code>, <code>lang</code>, <code>title</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;a href=&quot;https://w3schoolsua.github.io&quot; title=&quot;Перейти на w3schoolsua&quot;&gt;Посилання з атрибутами href і title&lt;/a&gt;
+&lt;p style=&quot;color:#1f4fb5;&quot;&gt;Абзац з атрибутом style&lt;/p&gt;
+&lt;img src=&quot;espresso.svg&quot; alt=&quot;Еспресо&quot; width=&quot;80&quot; height=&quot;80&quot; title=&quot;Атрибути src, alt, width, height&quot;&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<a href="https://w3schoolsua.github.io" title="Перейти на w3schoolsua">Посилання з атрибутами href і title</a>
+<p style="color:#1f4fb5;">Абзац з атрибутом style</p>
+<img src="espresso.svg" alt="Еспресо" width="80" height="80" title="Атрибути src, alt, width, height">
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-6">
+<h2>2.6. HTML Параграфи</h2>
+<p>Абзац <code>&lt;p&gt;</code> завжди починається з нового рядка, браузер додає відступи до і після нього та прибирає зайві пробіли й переноси. <code>&lt;br&gt;</code> — розрив рядка, <code>&lt;hr&gt;</code> — горизонтальна лінія, <code>&lt;pre&gt;</code> — попередньо відформатований текст.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;p&gt;Цей    абзац    містить   багато   пробілів,
+але браузер    їх   ігнорує.&lt;/p&gt;
+&lt;hr&gt;
+&lt;pre&gt;
+  Текст у pre
+     зберігає   пробіли
+  і переноси рядків.
+&lt;/pre&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<p>Цей    абзац    містить   багато   пробілів,
+але браузер    їх   ігнорує.</p>
+<hr>
+<pre>
+  Текст у pre
+     зберігає   пробіли
+  і переноси рядків.
+</pre>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-7">
+<h2>2.7. HTML Посилання</h2>
+<p>Посилання створюються тегом <code>&lt;a href="url"&gt;</code>. Атрибут <code>target</code> визначає, де відкрити документ (<code>_self</code> — у поточному вікні, <code>_blank</code> — у новому). Можна робити абсолютні й відносні посилання, посилання-зображення, посилання на e-mail.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;a href=&quot;https://w3schoolsua.github.io/html/&quot; target=&quot;_blank&quot;&gt;Абсолютне посилання (нова вкладка)&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;#p2-1&quot;&gt;Відносне посилання на розділ 2.1&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;mailto:student@example.com&quot;&gt;Надіслати e-mail&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;#top&quot;&gt;&lt;img src=&quot;logo.svg&quot; alt=&quot;На початок&quot; width=&quot;40&quot; height=&quot;40&quot;&gt;&lt;/a&gt; — зображення як посилання</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<a href="https://w3schoolsua.github.io/html/" target="_blank">Абсолютне посилання (нова вкладка)</a><br>
+<a href="#p2-1">Відносне посилання на розділ 2.1</a><br>
+<a href="mailto:student@example.com">Надіслати e-mail</a><br>
+<a href="#top"><img src="logo.svg" alt="На початок" width="40" height="40"></a> — зображення як посилання
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-7-1">
+<h2>2.7.1. HTML Посилання — Різні кольори</h2>
+<p>За замовчуванням непереглянуте посилання синє й підкреслене, переглянуте — фіолетове, активне — червоне. Кольори змінюються CSS-псевдокласами <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;style&gt;
+  a.demo:link    { color: green;  text-decoration: none; }
+  a.demo:visited { color: purple; }
+  a.demo:hover   { color: red;    text-decoration: underline; }
+  a.demo:active  { color: orange; }
+&lt;/style&gt;
+&lt;a class=&quot;demo&quot; href=&quot;#p2-7-1&quot;&gt;Наведіть курсор на це посилання&lt;/a&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<style>
+  a.demo:link    { color: green;  text-decoration: none; }
+  a.demo:visited { color: purple; }
+  a.demo:hover   { color: red;    text-decoration: underline; }
+  a.demo:active  { color: orange; }
+</style>
+<a class="demo" href="#p2-7-1">Наведіть курсор на це посилання</a>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-7-2">
+<h2>2.7.2. HTML Посилання — Створення закладок</h2>
+<p>Закладка дозволяє перейти до певної частини сторінки: елементу дають атрибут <code>id</code>, а в посиланні вказують <code>href="#id"</code>. Усе меню цієї сторінки побудовано на закладках.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;a href=&quot;#p3&quot;&gt;Перейти до розділу 3 «Форми»&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;#p6&quot;&gt;Перейти до розділу 6 «Довідник тегів»&lt;/a&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<a href="#p3">Перейти до розділу 3 «Форми»</a><br>
+<a href="#p6">Перейти до розділу 6 «Довідник тегів»</a>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-8">
+<h2>2.8. HTML Зображення</h2>
+<p>Тег <code>&lt;img&gt;</code> — порожній, має обов'язкові атрибути <code>src</code> (шлях) та <code>alt</code> (альтернативний текст). Розмір задається атрибутами <code>width</code>/<code>height</code> або стилем. Зображення можна розміщувати з іншої папки чи сайту, робити посиланням, обтікати текстом (<code>float</code>).</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;img src=&quot;cappuccino.svg&quot; alt=&quot;Капучино&quot; width=&quot;100&quot; height=&quot;100&quot; style=&quot;float:right;&quot;&gt;
+&lt;p&gt;Зображення праворуч обтікається текстом за допомогою властивості float.
+Атрибут alt буде показано, якщо зображення не завантажиться.&lt;/p&gt;
+&lt;img src=&quot;nofile.jpg&quot; alt=&quot;Тут мало бути зображення (файл відсутній)&quot;&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<img src="cappuccino.svg" alt="Капучино" width="100" height="100" style="float:right;">
+<p>Зображення праворуч обтікається текстом за допомогою властивості float.
+Атрибут alt буде показано, якщо зображення не завантажиться.</p>
+<img src="nofile.jpg" alt="Тут мало бути зображення (файл відсутній)">
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-8-1">
+<h2>2.8.1. HTML Карти зображень</h2>
+<p>Карта зображення — картинка з клікабельними областями. Тег <code>&lt;map name&gt;</code> зв'язується з <code>&lt;img usemap="#name"&gt;</code>, а області задаються тегами <code>&lt;area&gt;</code> з атрибутами <code>shape</code> (rect, circle, poly) та <code>coords</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;img src=&quot;map.svg&quot; alt=&quot;Карта: таблиці, списки, форми&quot; usemap=&quot;#topics&quot; width=&quot;400&quot; height=&quot;160&quot;&gt;
+&lt;map name=&quot;topics&quot;&gt;
+  &lt;area shape=&quot;rect&quot;   coords=&quot;20,30,130,130&quot;          href=&quot;#p2-9&quot;  alt=&quot;Таблиці&quot;&gt;
+  &lt;area shape=&quot;circle&quot; coords=&quot;200,80,50&quot;              href=&quot;#p2-10&quot; alt=&quot;Списки&quot;&gt;
+  &lt;area shape=&quot;poly&quot;   coords=&quot;320,30,380,130,260,130&quot; href=&quot;#p3&quot;    alt=&quot;Форми&quot;&gt;
+&lt;/map&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<img src="map.svg" alt="Карта: таблиці, списки, форми" usemap="#topics" width="400" height="160">
+<map name="topics">
+  <area shape="rect"   coords="20,30,130,130"          href="#p2-9"  alt="Таблиці">
+  <area shape="circle" coords="200,80,50"              href="#p2-10" alt="Списки">
+  <area shape="poly"   coords="320,30,380,130,260,130" href="#p3"    alt="Форми">
+</map>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-8-2">
+<h2>2.8.2. HTML Фонові зображення</h2>
+<p>Фонове зображення задається CSS-властивістю <code>background-image</code>. За замовчуванням воно повторюється; керувати цим можна через <code>background-repeat</code>, <code>background-size</code> (cover, contain), <code>background-position</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;div style=&quot;background-image:url(&#x27;logo.svg&#x27;); background-size:50px; height:110px;
+            padding:10px; color:#fff; font-weight:bold;&quot;&gt;
+  Блок з фоновим зображенням, що повторюється
+&lt;/div&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<div style="background-image:url('logo.svg'); background-size:50px; height:110px;
+            padding:10px; color:#fff; font-weight:bold;">
+  Блок з фоновим зображенням, що повторюється
+</div>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-8-3">
+<h2>2.8.3. HTML елемент &lt;picture&gt;</h2>
+<p>Елемент <code>&lt;picture&gt;</code> дозволяє показувати різні зображення залежно від умов (ширини екрана, підтримки формату). Він містить кілька <code>&lt;source&gt;</code> з атрибутами <code>media</code> і <code>srcset</code> та обов'язковий <code>&lt;img&gt;</code> як запасний варіант.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;picture&gt;
+  &lt;source media=&quot;(min-width: 900px)&quot; srcset=&quot;latte.svg&quot;&gt;
+  &lt;source media=&quot;(min-width: 600px)&quot; srcset=&quot;cappuccino.svg&quot;&gt;
+  &lt;img src=&quot;espresso.svg&quot; alt=&quot;Напій залежить від ширини вікна&quot; width=&quot;120&quot; height=&quot;120&quot;&gt;
+&lt;/picture&gt;
+&lt;p&gt;Змініть ширину вікна браузера — зображення зміниться.&lt;/p&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<picture>
+  <source media="(min-width: 900px)" srcset="latte.svg">
+  <source media="(min-width: 600px)" srcset="cappuccino.svg">
+  <img src="espresso.svg" alt="Напій залежить від ширини вікна" width="120" height="120">
+</picture>
+<p>Змініть ширину вікна браузера — зображення зміниться.</p>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-8-4">
+<h2>2.8.4. HTML Favicon / Фавікон</h2>
+<p>Фавікон — маленька іконка, що відображається на вкладці браузера. Підключається в <code>&lt;head&gt;</code> тегом <code>&lt;link rel="icon"&gt;</code>. Подивіться на вкладку цієї сторінки — там іконка «СР».</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;favicon.svg&quot;&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<p>Фавікон відображається на вкладці браузера ↑</p>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9">
+<h2>2.9. HTML Таблиці</h2>
+<p>Таблиця створюється тегом <code>&lt;table&gt;</code>; рядки — <code>&lt;tr&gt;</code>, комірки заголовка — <code>&lt;th&gt;</code>, комірки даних — <code>&lt;td&gt;</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;Студент&lt;/th&gt;&lt;th&gt;Група&lt;/th&gt;&lt;th&gt;Бал&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Соколан Валерій&lt;/td&gt;&lt;td&gt;ІК-43&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Іваненко Петро&lt;/td&gt;&lt;td&gt;ІК-43&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<table border="1">
+  <tr><th>Студент</th><th>Група</th><th>Бал</th></tr>
+  <tr><td>Соколан Валерій</td><td>ІК-43</td><td>95</td></tr>
+  <tr><td>Іваненко Петро</td><td>ІК-43</td><td>88</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9-1">
+<h2>2.9.1. HTML Межі таблиці</h2>
+<p>Межі задаються CSS-властивістю <code>border</code>. Щоб уникнути подвійних ліній, використовують <code>border-collapse: collapse</code>. Можна змінювати стиль (dotted, dashed, solid), колір і заокруглення меж.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;table style=&quot;border-collapse:collapse;&quot;&gt;
+  &lt;tr&gt;&lt;th style=&quot;border:2px solid #1f4fb5;&quot;&gt;A&lt;/th&gt;&lt;th style=&quot;border:2px solid #1f4fb5;&quot;&gt;B&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td style=&quot;border:2px dashed #dc2626;&quot;&gt;1&lt;/td&gt;&lt;td style=&quot;border:2px dotted #16a34a;&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<table style="border-collapse:collapse;">
+  <tr><th style="border:2px solid #1f4fb5;">A</th><th style="border:2px solid #1f4fb5;">B</th></tr>
+  <tr><td style="border:2px dashed #dc2626;">1</td><td style="border:2px dotted #16a34a;">2</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9-2">
+<h2>2.9.2. HTML Розмір таблиці</h2>
+<p>Ширина таблиці, стовпця чи висота рядка задається властивостями <code>width</code> і <code>height</code> (у px або %).</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;table border=&quot;1&quot; style=&quot;width:100%; border-collapse:collapse;&quot;&gt;
+  &lt;tr style=&quot;height:50px;&quot;&gt;&lt;th style=&quot;width:70%;&quot;&gt;Стовпець 70%&lt;/th&gt;&lt;th&gt;Стовпець 30%&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Дані&lt;/td&gt;&lt;td&gt;Дані&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<table border="1" style="width:100%; border-collapse:collapse;">
+  <tr style="height:50px;"><th style="width:70%;">Стовпець 70%</th><th>Стовпець 30%</th></tr>
+  <tr><td>Дані</td><td>Дані</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9-3">
+<h2>2.9.3. HTML Заголовки таблиць</h2>
+<p>Заголовки задаються тегом <code>&lt;th&gt;</code> — по горизонталі (перший рядок) або по вертикалі (перший стовпець). Тег <code>&lt;caption&gt;</code> додає підпис таблиці.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;table border=&quot;1&quot; style=&quot;border-collapse:collapse;&quot;&gt;
+  &lt;caption&gt;Розклад на понеділок&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;1 пара&lt;/th&gt;&lt;td&gt;WEB-технології&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;2 пара&lt;/th&gt;&lt;td&gt;Бази даних&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;3 пара&lt;/th&gt;&lt;td&gt;Англійська мова&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<table border="1" style="border-collapse:collapse;">
+  <caption>Розклад на понеділок</caption>
+  <tr><th>1 пара</th><td>WEB-технології</td></tr>
+  <tr><th>2 пара</th><td>Бази даних</td></tr>
+  <tr><th>3 пара</th><td>Англійська мова</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9-4">
+<h2>2.9.4. HTML Таблиці. Padding &amp; Spacing</h2>
+<p><b>Padding</b> — відступ між вмістом комірки та її межею (CSS <code>padding</code>, старий атрибут <code>cellpadding</code>). <b>Spacing</b> — відстань між комірками (CSS <code>border-spacing</code>, атрибут <code>cellspacing</code>).</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;table border=&quot;1&quot; style=&quot;border-spacing:10px;&quot;&gt;
+  &lt;tr&gt;&lt;td style=&quot;padding:15px;&quot;&gt;padding 15px&lt;/td&gt;&lt;td style=&quot;padding:15px;&quot;&gt;spacing 10px&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<table border="1" style="border-spacing:10px;">
+  <tr><td style="padding:15px;">padding 15px</td><td style="padding:15px;">spacing 10px</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9-5">
+<h2>2.9.5. HTML Таблиці. Colspan &amp; Rowspan</h2>
+<p><code>colspan</code> об'єднує кілька стовпців в одну комірку, <code>rowspan</code> — кілька рядків.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;table border=&quot;1&quot; style=&quot;border-collapse:collapse; text-align:center;&quot;&gt;
+  &lt;tr&gt;&lt;th colspan=&quot;2&quot;&gt;Ім&#x27;я (colspan=2)&lt;/th&gt;&lt;th&gt;Вік&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Валерій&lt;/td&gt;&lt;td&gt;Соколан&lt;/td&gt;&lt;td rowspan=&quot;2&quot;&gt;rowspan=2&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Петро&lt;/td&gt;&lt;td&gt;Іваненко&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<table border="1" style="border-collapse:collapse; text-align:center;">
+  <tr><th colspan="2">Ім'я (colspan=2)</th><th>Вік</th></tr>
+  <tr><td>Валерій</td><td>Соколан</td><td rowspan="2">rowspan=2</td></tr>
+  <tr><td>Петро</td><td>Іваненко</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9-6">
+<h2>2.9.6. HTML Стилізація таблиць</h2>
+<p>Для зручності читання використовують «зебру» (<code>tr:nth-child(even)</code>), підсвічування рядка при наведенні (<code>tr:hover</code>), горизонтальні роздільники (<code>border-bottom</code>).</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;style&gt;
+  .zebra { border-collapse: collapse; width: 100%; }
+  .zebra th, .zebra td { padding: 8px; border-bottom: 1px solid #ccc; text-align: left; }
+  .zebra tr:nth-child(even) { background: #eef2fb; }
+  .zebra tr:hover { background: #ffe9a8; }
+&lt;/style&gt;
+&lt;table class=&quot;zebra&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;Напій&lt;/th&gt;&lt;th&gt;Ціна&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Еспресо&lt;/td&gt;&lt;td&gt;45&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Капучино&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Лате&lt;/td&gt;&lt;td&gt;65&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Матча&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<style>
+  .zebra { border-collapse: collapse; width: 100%; }
+  .zebra th, .zebra td { padding: 8px; border-bottom: 1px solid #ccc; text-align: left; }
+  .zebra tr:nth-child(even) { background: #eef2fb; }
+  .zebra tr:hover { background: #ffe9a8; }
+</style>
+<table class="zebra">
+  <tr><th>Напій</th><th>Ціна</th></tr>
+  <tr><td>Еспресо</td><td>45</td></tr>
+  <tr><td>Капучино</td><td>60</td></tr>
+  <tr><td>Лате</td><td>65</td></tr>
+  <tr><td>Матча</td><td>80</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-9-7">
+<h2>2.9.7. HTML Група стовпців таблиці</h2>
+<p>Теги <code>&lt;colgroup&gt;</code> і <code>&lt;col&gt;</code> дозволяють стилізувати цілі стовпці. Атрибут <code>span</code> вказує, скільки стовпців охоплює <code>&lt;col&gt;</code>. Розміщується одразу після <code>&lt;caption&gt;</code>, до рядків.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;table border=&quot;1&quot; style=&quot;border-collapse:collapse;&quot;&gt;
+  &lt;colgroup&gt;
+    &lt;col span=&quot;2&quot; style=&quot;background:#dbe7ff;&quot;&gt;
+    &lt;col style=&quot;background:#ffe1e1;&quot;&gt;
+  &lt;/colgroup&gt;
+  &lt;tr&gt;&lt;th&gt;Пн&lt;/th&gt;&lt;th&gt;Вт&lt;/th&gt;&lt;th&gt;Ср&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<table border="1" style="border-collapse:collapse;">
+  <colgroup>
+    <col span="2" style="background:#dbe7ff;">
+    <col style="background:#ffe1e1;">
+  </colgroup>
+  <tr><th>Пн</th><th>Вт</th><th>Ср</th></tr>
+  <tr><td>1</td><td>2</td><td>3</td></tr>
+</table>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-10">
+<h2>2.10. HTML Списки</h2>
+<p>HTML має три види списків: невпорядкований <code>&lt;ul&gt;</code>, впорядкований <code>&lt;ol&gt;</code> і список описів <code>&lt;dl&gt;</code>. Елементи списку — <code>&lt;li&gt;</code>.</p>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-10-1">
+<h2>2.10.1. HTML Невпорядковані списки</h2>
+<p><code>&lt;ul&gt;</code> позначає пункти маркерами. Вигляд маркера змінюється CSS <code>list-style-type</code>: disc, circle, square, none. Списки можна вкладати.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;ul style=&quot;list-style-type:square;&quot;&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS
+    &lt;ul style=&quot;list-style-type:circle;&quot;&gt;
+      &lt;li&gt;Flexbox&lt;/li&gt;
+      &lt;li&gt;Grid&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<ul style="list-style-type:square;">
+  <li>HTML</li>
+  <li>CSS
+    <ul style="list-style-type:circle;">
+      <li>Flexbox</li>
+      <li>Grid</li>
+    </ul>
+  </li>
+  <li>JavaScript</li>
+</ul>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-10-2">
+<h2>2.10.2. HTML Впорядковані списки</h2>
+<p><code>&lt;ol&gt;</code> нумерує пункти. Атрибут <code>type</code>: 1, A, a, I, i; <code>start</code> — номер, з якого починається відлік; <code>reversed</code> — зворотний порядок.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;ol type=&quot;I&quot; start=&quot;3&quot;&gt;
+  &lt;li&gt;Третій (римські, start=3)&lt;/li&gt;
+  &lt;li&gt;Четвертий&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ol type=&quot;a&quot; reversed&gt;
+  &lt;li&gt;пункт&lt;/li&gt;
+  &lt;li&gt;пункт&lt;/li&gt;
+  &lt;li&gt;пункт (reversed)&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<ol type="I" start="3">
+  <li>Третій (римські, start=3)</li>
+  <li>Четвертий</li>
+</ol>
+<ol type="a" reversed>
+  <li>пункт</li>
+  <li>пункт</li>
+  <li>пункт (reversed)</li>
+</ol>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p2-10-3">
+<h2>2.10.3. HTML Інші списки</h2>
+<p>Список описів <code>&lt;dl&gt;</code> містить терміни <code>&lt;dt&gt;</code> та їх опис <code>&lt;dd&gt;</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;— мова розмітки веб-сторінок&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;— мова опису зовнішнього вигляду сторінок&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<dl>
+  <dt>HTML</dt>
+  <dd>— мова розмітки веб-сторінок</dd>
+  <dt>CSS</dt>
+  <dd>— мова опису зовнішнього вигляду сторінок</dd>
+</dl>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p3">
+<h2>3. Форми</h2>
+<p>Самостійне вивчення компонента ФОРМИ.</p>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p3-1">
+<h2>3.1. HTML Форми</h2>
+<p>Форма <code>&lt;form&gt;</code> збирає дані користувача. Містить поля <code>&lt;input&gt;</code>, підписи <code>&lt;label&gt;</code> (зв'язуються атрибутом <code>for</code> з <code>id</code> поля) та кнопку відправки <code>type="submit"</code>. Атрибут <code>name</code> обов'язковий, інакше значення поля не буде відправлено.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;form action=&quot;#p3-1&quot;&gt;
+  &lt;label for=&quot;fname&quot;&gt;Ім&#x27;я:&lt;/label&gt;&lt;br&gt;
+  &lt;input type=&quot;text&quot; id=&quot;fname&quot; name=&quot;fname&quot; value=&quot;Валерій&quot;&gt;&lt;br&gt;
+  &lt;label for=&quot;lname&quot;&gt;Прізвище:&lt;/label&gt;&lt;br&gt;
+  &lt;input type=&quot;text&quot; id=&quot;lname&quot; name=&quot;lname&quot; value=&quot;Соколан&quot;&gt;&lt;br&gt;&lt;br&gt;
+  &lt;input type=&quot;submit&quot; value=&quot;Відправити&quot;&gt;
+&lt;/form&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<form action="#p3-1">
+  <label for="fname">Ім'я:</label><br>
+  <input type="text" id="fname" name="fname" value="Валерій"><br>
+  <label for="lname">Прізвище:</label><br>
+  <input type="text" id="lname" name="lname" value="Соколан"><br><br>
+  <input type="submit" value="Відправити">
+</form>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p3-1-1">
+<h2>3.1.1. HTML Атрибути форми</h2>
+<p><code>action</code> — адреса обробника даних; <code>method</code> — спосіб відправки (<code>get</code> — дані в URL, <code>post</code> — у тілі запиту); <code>target</code> — де показати відповідь; <code>autocomplete</code> (on/off); <code>novalidate</code> — вимкнути перевірку; <code>enctype</code> — кодування даних.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;form action=&quot;#p3-1-1&quot; method=&quot;get&quot; target=&quot;_self&quot; autocomplete=&quot;on&quot;&gt;
+  &lt;label for=&quot;city&quot;&gt;Місто:&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;city&quot; name=&quot;city&quot;&gt;
+  &lt;input type=&quot;submit&quot; value=&quot;OK&quot;&gt;
+&lt;/form&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<form action="#p3-1-1" method="get" target="_self" autocomplete="on">
+  <label for="city">Місто:</label>
+  <input type="text" id="city" name="city">
+  <input type="submit" value="OK">
+</form>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p3-1-2">
+<h2>3.1.2. HTML Елементи форми</h2>
+<p>Елементи форми: <code>&lt;input&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;select&gt;</code>+<code>&lt;option&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;fieldset&gt;</code>+<code>&lt;legend&gt;</code>, <code>&lt;datalist&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;optgroup&gt;</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;form action=&quot;#p3-1-2&quot; oninput=&quot;res.value = Number(a.value) + Number(b.value)&quot;&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Анкета&lt;/legend&gt;
+    &lt;label for=&quot;course&quot;&gt;Курс:&lt;/label&gt;
+    &lt;select id=&quot;course&quot; name=&quot;course&quot;&gt;
+      &lt;optgroup label=&quot;Бакалаврат&quot;&gt;
+        &lt;option&gt;1&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;option selected&gt;3&lt;/option&gt;&lt;option&gt;4&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+    &lt;label for=&quot;browser&quot;&gt;Браузер:&lt;/label&gt;
+    &lt;input list=&quot;browsers&quot; id=&quot;browser&quot; name=&quot;browser&quot;&gt;
+    &lt;datalist id=&quot;browsers&quot;&gt;
+      &lt;option value=&quot;Chrome&quot;&gt;&lt;option value=&quot;Firefox&quot;&gt;&lt;option value=&quot;Edge&quot;&gt;&lt;option value=&quot;Opera&quot;&gt;
+    &lt;/datalist&gt;&lt;br&gt;&lt;br&gt;
+    &lt;textarea name=&quot;msg&quot; rows=&quot;3&quot; cols=&quot;30&quot;&gt;Текстова область&lt;/textarea&gt;&lt;br&gt;
+    &lt;input type=&quot;number&quot; id=&quot;a&quot; value=&quot;2&quot;&gt; + &lt;input type=&quot;number&quot; id=&quot;b&quot; value=&quot;3&quot;&gt; =
+    &lt;output name=&quot;res&quot; for=&quot;a b&quot;&gt;5&lt;/output&gt;&lt;br&gt;&lt;br&gt;
+    &lt;button type=&quot;button&quot;&gt;Кнопка button&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<form action="#p3-1-2" oninput="res.value = Number(a.value) + Number(b.value)">
+  <fieldset>
+    <legend>Анкета</legend>
+    <label for="course">Курс:</label>
+    <select id="course" name="course">
+      <optgroup label="Бакалаврат">
+        <option>1</option><option>2</option><option selected>3</option><option>4</option>
+      </optgroup>
+    </select><br><br>
+    <label for="browser">Браузер:</label>
+    <input list="browsers" id="browser" name="browser">
+    <datalist id="browsers">
+      <option value="Chrome"><option value="Firefox"><option value="Edge"><option value="Opera">
+    </datalist><br><br>
+    <textarea name="msg" rows="3" cols="30">Текстова область</textarea><br>
+    <input type="number" id="a" value="2"> + <input type="number" id="b" value="3"> =
+    <output name="res" for="a b">5</output><br><br>
+    <button type="button">Кнопка button</button>
+  </fieldset>
+</form>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p3-1-3">
+<h2>3.1.3. HTML Типи вводу</h2>
+<p>Атрибут <code>type</code> елемента <code>&lt;input&gt;</code> визначає вигляд і поведінку поля: text, password, email, number, tel, url, search, date, time, datetime-local, month, week, color, range, file, checkbox, radio, hidden, submit, reset, button, image.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;form action=&quot;#p3-1-3&quot;&gt;
+  &lt;input type=&quot;password&quot; placeholder=&quot;password&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;email&quot; placeholder=&quot;email&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;url&quot; placeholder=&quot;url&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;search&quot; placeholder=&quot;search&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;date&quot;&gt; &lt;input type=&quot;time&quot;&gt; &lt;input type=&quot;month&quot;&gt; &lt;input type=&quot;week&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;datetime-local&quot;&gt;&lt;br&gt;
+  Колір: &lt;input type=&quot;color&quot; value=&quot;#1f4fb5&quot;&gt;
+  Гучність: &lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;10&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;file&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;c1&quot; checked&gt;&lt;label for=&quot;c1&quot;&gt;checkbox&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;r1&quot; name=&quot;r&quot; checked&gt;&lt;label for=&quot;r1&quot;&gt;radio 1&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;r2&quot; name=&quot;r&quot;&gt;&lt;label for=&quot;r2&quot;&gt;radio 2&lt;/label&gt;&lt;br&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;secret&quot; value=&quot;123&quot;&gt;
+  &lt;input type=&quot;reset&quot;&gt; &lt;input type=&quot;submit&quot;&gt;
+&lt;/form&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<form action="#p3-1-3">
+  <input type="password" placeholder="password"><br>
+  <input type="email" placeholder="email"><br>
+  <input type="url" placeholder="url"><br>
+  <input type="search" placeholder="search"><br>
+  <input type="date"> <input type="time"> <input type="month"> <input type="week"><br>
+  <input type="datetime-local"><br>
+  Колір: <input type="color" value="#1f4fb5">
+  Гучність: <input type="range" min="0" max="10"><br>
+  <input type="file"><br>
+  <input type="checkbox" id="c1" checked><label for="c1">checkbox</label>
+  <input type="radio" id="r1" name="r" checked><label for="r1">radio 1</label>
+  <input type="radio" id="r2" name="r"><label for="r2">radio 2</label><br>
+  <input type="hidden" name="secret" value="123">
+  <input type="reset"> <input type="submit">
+</form>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p3-1-4">
+<h2>3.1.4. HTML Атрибути вводу</h2>
+<p>Атрибути <code>&lt;input&gt;</code>: <code>value</code>, <code>readonly</code>, <code>disabled</code>, <code>size</code>, <code>maxlength</code>, <code>min</code>/<code>max</code>, <code>multiple</code>, <code>pattern</code>, <code>placeholder</code>, <code>required</code>, <code>step</code>, <code>autofocus</code>, <code>height</code>/<code>width</code>, <code>list</code>, <code>autocomplete</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;form action=&quot;#p3-1-4&quot;&gt;
+  &lt;input type=&quot;text&quot; value=&quot;readonly&quot; readonly&gt;
+  &lt;input type=&quot;text&quot; value=&quot;disabled&quot; disabled&gt;&lt;br&gt;
+  &lt;input type=&quot;text&quot; size=&quot;10&quot; maxlength=&quot;5&quot; placeholder=&quot;max 5 символів&quot;&gt;&lt;br&gt;
+  &lt;input type=&quot;number&quot; min=&quot;1&quot; max=&quot;5&quot; step=&quot;1&quot; value=&quot;1&quot;&gt; (min 1, max 5)&lt;br&gt;
+  &lt;input type=&quot;text&quot; pattern=&quot;[A-Za-z]{3}&quot; title=&quot;Три латинські літери&quot; placeholder=&quot;pattern: ABC&quot; required&gt;
+  &lt;input type=&quot;file&quot; multiple&gt;&lt;br&gt;
+  &lt;input type=&quot;submit&quot;&gt;
+&lt;/form&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<form action="#p3-1-4">
+  <input type="text" value="readonly" readonly>
+  <input type="text" value="disabled" disabled><br>
+  <input type="text" size="10" maxlength="5" placeholder="max 5 символів"><br>
+  <input type="number" min="1" max="5" step="1" value="1"> (min 1, max 5)<br>
+  <input type="text" pattern="[A-Za-z]{3}" title="Три латинські літери" placeholder="pattern: ABC" required>
+  <input type="file" multiple><br>
+  <input type="submit">
+</form>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p3-1-5">
+<h2>3.1.5. HTML Атрибути Input форми</h2>
+<p>Атрибути, що зв'язують поле з формою або перевизначають її налаштування: <code>form</code> (поле поза формою, прив'язане за id), <code>formaction</code>, <code>formmethod</code>, <code>formtarget</code>, <code>formenctype</code>, <code>formnovalidate</code>.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;form action=&quot;#p3-1-5&quot; id=&quot;form1&quot;&gt;
+  &lt;input type=&quot;email&quot; name=&quot;mail&quot; placeholder=&quot;email&quot; required&gt;
+  &lt;input type=&quot;submit&quot; value=&quot;Відправити&quot;&gt;
+  &lt;input type=&quot;submit&quot; formnovalidate formaction=&quot;#p3&quot; value=&quot;Без перевірки (formnovalidate)&quot;&gt;
+&lt;/form&gt;
+&lt;p&gt;Поле поза формою, але прив&#x27;язане до неї атрибутом form:
+  &lt;input type=&quot;text&quot; name=&quot;extra&quot; form=&quot;form1&quot;&gt;
+&lt;/p&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<form action="#p3-1-5" id="form1">
+  <input type="email" name="mail" placeholder="email" required>
+  <input type="submit" value="Відправити">
+  <input type="submit" formnovalidate formaction="#p3" value="Без перевірки (formnovalidate)">
+</form>
+<p>Поле поза формою, але прив'язане до неї атрибутом form:
+  <input type="text" name="extra" form="form1">
+</p>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p4">
+<h2>4. Приклади підрозділу «HTML Основи»</h2>
+<p>Відпрацьовано приклади підрозділу «HTML Examples»: базовий документ, заголовки, абзаци, посилання, зображення, атрибути, стилі, форматування тексту, коментарі, кольори, таблиці, списки, блочні та рядкові елементи, класи, id, iframe.</p>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;!-- Це коментар, браузер його не показує --&gt;
+&lt;p&gt;&lt;b&gt;b&lt;/b&gt;, &lt;strong&gt;strong&lt;/strong&gt;, &lt;i&gt;i&lt;/i&gt;, &lt;em&gt;em&lt;/em&gt;, &lt;mark&gt;mark&lt;/mark&gt;, &lt;small&gt;small&lt;/small&gt;,
+&lt;del&gt;del&lt;/del&gt;, &lt;ins&gt;ins&lt;/ins&gt;, H&lt;sub&gt;2&lt;/sub&gt;O, x&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Цитата: &lt;q&gt;Вчіться, брати мої&lt;/q&gt;. Абревіатура: &lt;abbr title=&quot;Факультет інформатики та обчислювальної техніки&quot;&gt;ФІОТ&lt;/abbr&gt;.&lt;/p&gt;
+&lt;blockquote&gt;Блокова цитата (blockquote).&lt;/blockquote&gt;
+&lt;p style=&quot;color:white; background-color:tomato; padding:4px;&quot;&gt;Кольори: color + background-color&lt;/p&gt;
+&lt;div style=&quot;background:#eef2fb; padding:6px;&quot;&gt;Блочний елемент div&lt;/div&gt;
+&lt;p&gt;Рядковий елемент &lt;span style=&quot;color:#dc2626;&quot;&gt;span&lt;/span&gt; всередині абзацу.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;code&lt;/code&gt;, &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;S&lt;/kbd&gt;, &lt;var&gt;x&lt;/var&gt; = 5, &lt;samp&gt;вивід програми&lt;/samp&gt;&lt;/p&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<!-- Це коментар, браузер його не показує -->
+<p><b>b</b>, <strong>strong</strong>, <i>i</i>, <em>em</em>, <mark>mark</mark>, <small>small</small>,
+<del>del</del>, <ins>ins</ins>, H<sub>2</sub>O, x<sup>2</sup></p>
+<p>Цитата: <q>Вчіться, брати мої</q>. Абревіатура: <abbr title="Факультет інформатики та обчислювальної техніки">ФІОТ</abbr>.</p>
+<blockquote>Блокова цитата (blockquote).</blockquote>
+<p style="color:white; background-color:tomato; padding:4px;">Кольори: color + background-color</p>
+<div style="background:#eef2fb; padding:6px;">Блочний елемент div</div>
+<p>Рядковий елемент <span style="color:#dc2626;">span</span> всередині абзацу.</p>
+<p><code>code</code>, <kbd>Ctrl</kbd>+<kbd>S</kbd>, <var>x</var> = 5, <samp>вивід програми</samp></p>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p5">
+<h2>5. HTML5</h2>
+<p>HTML5 — актуальна версія HTML. Основні нововведення:</p><ul><li>спрощений <code>&lt;!DOCTYPE html&gt;</code> і <code>&lt;meta charset="UTF-8"&gt;</code>;</li><li>семантичні елементи: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;time&gt;</code>;</li><li>нові типи полів форм (email, date, color, range…) та атрибути (placeholder, required, pattern);</li><li>мультимедіа: <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>; графіка: <code>&lt;canvas&gt;</code>, <code>&lt;svg&gt;</code>;</li><li>видалені застарілі елементи: <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>&lt;frame&gt;</code>, <code>&lt;big&gt;</code> тощо.</li></ul>
+<p class="lbl">Код:</p>
+<pre class="code"><code>&lt;article&gt;
+  &lt;header&gt;&lt;h4&gt;Семантична стаття&lt;/h4&gt;
+    &lt;p&gt;Опубліковано &lt;time datetime=&quot;2026-11-30&quot;&gt;30 листопада 2026&lt;/time&gt;&lt;/p&gt;&lt;/header&gt;
+  &lt;figure&gt;
+    &lt;img src=&quot;latte.svg&quot; alt=&quot;Лате&quot; width=&quot;80&quot; height=&quot;80&quot;&gt;
+    &lt;figcaption&gt;Рис. 1. figure + figcaption&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Натисніть, щоб розгорнути (details/summary)&lt;/summary&gt;
+    &lt;p&gt;Прихований вміст.&lt;/p&gt;
+  &lt;/details&gt;
+  &lt;p&gt;Прогрес: &lt;progress value=&quot;70&quot; max=&quot;100&quot;&gt;&lt;/progress&gt;
+     Рівень: &lt;meter value=&quot;0.6&quot;&gt;60%&lt;/meter&gt;&lt;/p&gt;
+  &lt;svg width=&quot;120&quot; height=&quot;40&quot;&gt;&lt;rect width=&quot;120&quot; height=&quot;40&quot; rx=&quot;8&quot; fill=&quot;#1f4fb5&quot;/&gt;
+    &lt;text x=&quot;60&quot; y=&quot;26&quot; fill=&quot;#fff&quot; font-size=&quot;14&quot; text-anchor=&quot;middle&quot;&gt;SVG&lt;/text&gt;&lt;/svg&gt;
+  &lt;footer&gt;&lt;small&gt;footer статті&lt;/small&gt;&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+<p class="lbl">Результат:</p>
+<div class="result">
+<article>
+  <header><h4>Семантична стаття</h4>
+    <p>Опубліковано <time datetime="2026-11-30">30 листопада 2026</time></p></header>
+  <figure>
+    <img src="latte.svg" alt="Лате" width="80" height="80">
+    <figcaption>Рис. 1. figure + figcaption</figcaption>
+  </figure>
+  <details>
+    <summary>Натисніть, щоб розгорнути (details/summary)</summary>
+    <p>Прихований вміст.</p>
+  </details>
+  <p>Прогрес: <progress value="70" max="100"></progress>
+     Рівень: <meter value="0.6">60%</meter></p>
+  <svg width="120" height="40"><rect width="120" height="40" rx="8" fill="#1f4fb5"/>
+    <text x="60" y="26" fill="#fff" font-size="14" text-anchor="middle">SVG</text></svg>
+  <footer><small>footer статті</small></footer>
+</article>
+</div>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p6">
+<h2>6. HTML Довідник тегів</h2>
+<p>Ознайомився з «HTML Довідником тегів». Основні групи тегів:</p><table class='ref'><tr><th>Група</th><th>Теги</th></tr><tr><td>Основні</td><td>!DOCTYPE, html, head, title, body, h1–h6, p, br, hr, !--…--</td></tr><tr><td>Форматування</td><td>b, strong, i, em, mark, small, del, ins, sub, sup, q, blockquote, abbr, code, pre, kbd</td></tr><tr><td>Форми та введення</td><td>form, input, textarea, button, select, option, optgroup, label, fieldset, legend, datalist, output</td></tr><tr><td>Зображення</td><td>img, map, area, picture, source, figure, figcaption, svg, canvas</td></tr><tr><td>Аудіо / Відео</td><td>audio, video, source, track</td></tr><tr><td>Посилання</td><td>a, link, nav</td></tr><tr><td>Списки</td><td>ul, ol, li, dl, dt, dd</td></tr><tr><td>Таблиці</td><td>table, caption, th, tr, td, thead, tbody, tfoot, col, colgroup</td></tr><tr><td>Стилі та семантика</td><td>style, div, span, header, footer, main, section, article, aside, details, summary, time</td></tr><tr><td>Мета-інформація</td><td>head, meta, base</td></tr><tr><td>Програмування</td><td>script, noscript, iframe, embed, object</td></tr></table>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
+<section id="p7">
+<h2>7. Висновки</h2>
+<p>Під час виконання самостійної роботи №1 закріплено теорію з основ HTML: структура документа, елементи та атрибути, абзаци, посилання і закладки, зображення (карти зображень, фонові зображення, <code>&lt;picture&gt;</code>, фавікон), таблиці (межі, розміри, заголовки, padding/spacing, colspan/rowspan, стилізація, групи стовпців), списки всіх видів та форми (атрибути форми, елементи, типи полів, атрибути полів). Ознайомився з нововведеннями HTML5 і довідником тегів. Усі відпрацьовані приклади розміщено в одному HTML-файлі та опубліковано на GitHub Pages.</p>
+<p class='up'><a href='#top'>↑ До змісту</a></p>
+</section>
   </main>
 
-  <footer>
-    <hr>
-    <p><small>&copy; 2026 Соколан Валерій, ІК-43</small></p>
-  </footer>
+  <footer>&copy; 2026 Соколан Валерій, група ІК-43, ФІОТ ІСТ</footer>
+</div>
 </body>
 </html>
